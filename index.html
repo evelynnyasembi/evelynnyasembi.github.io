@@ -3,23 +3,54 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Evelyn Nyasembi | Portfolio</title>
-
-    <!-- Main Stylesheet -->
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
-
 <body>
-    <h1>Evelyn Nyasembi</h1>
 
-    <h2>Welcome to my personal portfolio</h2>
+    <header class="site-header">
+        <a class="brand" href="#home">Evelyn Nyasembi</a>
 
-    <p>A space for my work, ideas, and professional journey.</p>
+        <nav aria-label="Main navigation">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#work">Work</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
 
-    <p>Website under development.</p>
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-portrait" aria-hidden="true"></div>
 
-    <!-- Main JavaScript -->
+            <div class="hero-content">
+                <p class="eyebrow">Hello, I'm</p>
+                <h1>Evelyn<br>Nyasembi.</h1>
+                <p>A space for my work, ideas, and professional journey.</p>
+                <a class="button" href="#work">Explore my work &rarr;</a>
+            </div>
+        </section>
+
+        <section class="section" id="about">
+            <p class="eyebrow">01 — Get to know me</p>
+            <h2>Beyond the introduction.</h2>
+        </section>
+
+        <section class="section" id="work">
+            <p class="eyebrow">02 — Selected work</p>
+            <h2>Ideas into impact.</h2>
+        </section>
+
+        <section class="section" id="contact">
+            <p class="eyebrow">03 — Contact</p>
+            <h2>Let's connect.</h2>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Evelyn Nyasembi</p>
+    </footer>
+
     <script src="assets/js/main.js"></script>
 </body>
 </html>
