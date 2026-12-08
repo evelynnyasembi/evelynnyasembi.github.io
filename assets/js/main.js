@@ -1,37 +1,14 @@
+/* Return to the top on refresh */
 
-/* ==================================================
-   EVELYN NYASEMBI | PERSONAL PORTFOLIO
-   Main JavaScript File
-   ================================================== */
+if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
+    history.scrollRestoration = "manual";
 
+    history.replaceState(
+        history.state, "",
+        location.pathname + location.search
+    );
 
-/* 01. WEBSITE INITIALIZATION
-   -------------------------------------------------- */
-
-document.addEventListener("DOMContentLoaded", function () {
-    console.log("Evelyn Nyasembi | Portfolio initialized.");
-});
-
-
-/* 02. NAVIGATION
-   -------------------------------------------------- */
-
-// Reserved for navigation functionality.
-
-
-/* 03. THEME MANAGEMENT
-   -------------------------------------------------- */
-
-// Reserved for light and dark mode functionality.
-
-
-/* 04. PROJECT FILTERING
-   -------------------------------------------------- */
-
-// Reserved for project filtering functionality.
-
-
-/* 05. ANIMATIONS
-   -------------------------------------------------- */
-
-// Reserved for website animations.
+    window.addEventListener("load", () => {
+        window.scrollTo({ top: 0, behavior: "instant" });
+    });
+}
