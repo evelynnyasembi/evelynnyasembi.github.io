@@ -169,6 +169,17 @@ nav {
     background: var(--color-background);
 }
 
+.about-bio {
+    max-width: 760px;
+    margin: 32px auto 0;
+    text-align: center;
+}
+
+.about-bio p {
+    margin-bottom: 20px;
+    line-height: 1.8;
+}
+
 #work {
     background: #e8ebe3;
     margin: 0 5% 60px;
