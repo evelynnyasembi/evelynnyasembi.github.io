@@ -1,32 +1,15 @@
 
-/* ==================================================
-   EVELYN NYASEMBI | PERSONAL PORTFOLIO
-   Main Stylesheet
-   ================================================== */
-
-
-/* 01. DESIGN VARIABLES
-   -------------------------------------------------- */
+/* 01. Design system */
 
 :root {
     --color-primary: #17463f;
     --color-secondary: #52796f;
     --color-accent: #c5a572;
     --color-background: #f8f7f3;
-    --color-surface: #ffffff;
     --color-text: #24332e;
-    --color-muted: #66756e;
-
     --font-heading: Georgia, serif;
     --font-body: Arial, sans-serif;
-
-    --max-width: 1200px;
-    --border-radius: 8px;
 }
-
-
-/* 02. GLOBAL RESET
-   -------------------------------------------------- */
 
 * {
     margin: 0;
@@ -34,49 +17,24 @@
     box-sizing: border-box;
 }
 
-
-/* 03. BASE STYLES
-   -------------------------------------------------- */
-
 html {
     scroll-behavior: smooth;
 }
 
 body {
-    background-color: var(--color-background);
+    background: var(--color-background);
     color: var(--color-text);
     font-family: var(--font-body);
-    font-size: 16px;
     line-height: 1.7;
-    padding: 40px;
 }
 
-
-/* 04. TYPOGRAPHY
-   -------------------------------------------------- */
-
-h1, h2, h3 {
+h1, h2 {
     font-family: var(--font-heading);
-    color: var(--color-primary);
-    line-height: 1.3;
-}
-
-h1 {
-    font-size: 3rem;
-    margin-bottom: 16px;
-}
-
-h2 {
-    font-size: 1.5rem;
-    margin-bottom: 16px;
-}
-
-p {
-    margin-bottom: 12px;
+    line-height: 1.1;
 }
 
 a {
-    color: var(--color-primary);
+    color: inherit;
     text-decoration: none;
 }
 
@@ -84,16 +42,156 @@ a:hover {
     text-decoration: underline;
 }
 
+/* 02. Navigation */
 
-/* 05. RESPONSIVE DESIGN
-   -------------------------------------------------- */
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 5%;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--color-primary);
+    color: var(--color-primary);
+}
+
+.brand {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 28px;
+}
+
+/* 03. Hero section */
+
+.hero {
+    display: grid;
+    grid-template-columns: 42% 58%;
+    align-items: center;
+    padding: 60px 10% 70px;
+    background: linear-gradient(
+        to bottom,
+        var(--color-background) 25%,
+        var(--color-primary) 25%
+    );
+}
+
+.hero-portrait {
+    aspect-ratio: 3 / 4;
+    background: #dce2d9;
+}
+
+.hero-content {
+    position: relative;
+    margin-left: -30px;
+    padding-top: 90px;
+    color: var(--color-background);
+}
+
+.eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(3rem, 7vw, 7rem);
+    color: var(--color-accent);
+    margin-bottom: 28px;
+}
+
+.hero-content > p:not(.eyebrow) {
+    max-width: 380px;
+    margin-bottom: 28px;
+}
+
+.button {
+    display: inline-block;
+    padding: 12px 24px;
+    border: 1px solid var(--color-accent);
+    color: var(--color-background);
+    transition: background 0.2s, color 0.2s;
+}
+
+.button:hover {
+    background: var(--color-accent);
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+/* 04. Content sections */
+
+.section {
+    padding: 80px 10%;
+    color: var(--color-primary);
+}
+
+.section h2 {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+}
+
+#work {
+    background: #e8ebe3;
+}
+
+#contact {
+    background: var(--color-primary);
+    color: var(--color-accent);
+}
+
+/* 05. Footer */
+
+footer {
+    padding: 24px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--color-primary);
+}
+
+/* 06. Mobile responsiveness */
 
 @media (max-width: 768px) {
-    body {
-        padding: 24px;
+    .site-header {
+        flex-direction: column;
+        gap: 15px;
     }
 
-    h1 {
-        font-size: 2rem;
+    nav {
+        gap: 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 40px 7%;
+        background: linear-gradient(
+            to bottom,
+            var(--color-background) 15%,
+            var(--color-primary) 15%
+        );
+    }
+
+    .hero-portrait {
+        width: 80%;
+        max-width: 340px;
+        margin: auto;
+    }
+
+    .hero-content {
+        margin-left: 0;
+        padding-top: 32px;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.8rem, 11vw, 4rem);
+    }
+
+    .section {
+        padding: 50px 7%;
     }
 }
