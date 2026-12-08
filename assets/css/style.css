@@ -1,6 +1,4 @@
-
 /* 01. Design system */
-
 :root {
     --color-primary: #17463f;
     --color-secondary: #52796f;
@@ -196,14 +194,6 @@ footer {
     }
 }
 
-/* Desktop hero alignment */
-
-@media (min-width: 769px) {
-    .hero-content > p,
-    .hero-content .button {
-        margin-left: 70px;
-    }
-}
 /* Refined scrolling experience */
 
 html {
@@ -267,5 +257,14 @@ html {
 
     .button:hover {
         transform: none;
+    }
+}
+
+/* Desktop hero alignment */
+
+@media (min-width: 769px) {
+    .hero-content > p,
+    .hero-content .button {
+        margin-left: 70px;
     }
 }
